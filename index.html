@@ -1,0 +1,796 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Komal's Secret World 🎀</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #ffb6d5;
+  --light-pink: #ffe4f0;
+  --lavender: #d9c5ff;
+  --purple: #9270c9;
+  --dark: #654b80;
+  --white: #fffafd;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  color: var(--dark);
+  background:
+    radial-gradient(circle at 10% 15%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 85% 25%, #fff 0 2px, transparent 3px),
+    linear-gradient(135deg, #ffe3ef, #eadfff, #fff2f8);
+  background-size: 100px 100px, 130px 130px, cover;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "🎀  ✨  🦋  🌸  ✨  🎀";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  font-size: 28px;
+  word-spacing: 45px;
+  line-height: 100px;
+  z-index: -1;
+}
+
+.music-btn {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 100;
+  border: 1px solid #fff;
+  border-radius: 30px;
+  background: #ffffffc9;
+  color: var(--dark);
+  padding: 10px 15px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px #b58bc633;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 80px 18px 35px;
+  align-items: center;
+  justify-content: center;
+  animation: appear .8s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  width: min(100%, 650px);
+  padding: 35px 25px;
+  border: 1px solid #ffffffc9;
+  border-radius: 30px;
+  background: #ffffffb8;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 50px #a77dbb2c;
+  text-align: center;
+  position: relative;
+}
+
+.card::before {
+  content: "✧";
+  position: absolute;
+  top: 12px;
+  left: 18px;
+  font-size: 25px;
+  color: #d79abd;
+}
+
+.card::after {
+  content: "✧";
+  position: absolute;
+  bottom: 12px;
+  right: 18px;
+  font-size: 25px;
+  color: #b79be8;
+}
+
+.eyebrow {
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #a47cb9;
+  margin-bottom: 14px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  color: #805b9e;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 48px);
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: clamp(25px, 6vw, 35px);
+  margin-bottom: 15px;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(38px, 8vw, 60px);
+  color: #d47da9;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.big-icon {
+  font-size: 65px;
+  margin: 15px 0;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+button {
+  font-family: 'Poppins', sans-serif;
+}
+
+.main-btn {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 25px;
+  margin: 15px 5px 0;
+  background: linear-gradient(100deg, #f49fc5, #bba2ef);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 7px 20px #c18dbb55;
+  transition: .25s;
+}
+
+.main-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 25px #c18dbb77;
+}
+
+.secondary-btn {
+  background: white;
+  color: #9a76b9;
+  border: 1px solid #e5c9ec;
+}
+
+input {
+  width: min(100%, 300px);
+  padding: 14px;
+  border: 1px solid #e6c6e8;
+  border-radius: 25px;
+  outline: none;
+  text-align: center;
+  font-size: 16px;
+  margin: 12px 0;
+  background: #fff;
+  color: #805b9e;
+}
+
+.message {
+  color: #d16c9f;
+  min-height: 25px;
+  font-size: 13px;
+}
+
+.divider {
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #d69bc8, transparent);
+  margin: 20px auto;
+}
+
+.letter {
+  text-align: left;
+  background: #fff9fd;
+  padding: 22px;
+  border-radius: 20px;
+  border: 1px dashed #e4b5d7;
+  margin: 20px 0;
+}
+
+.letter p {
+  margin-bottom: 13px;
+}
+
+.option-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.option {
+  border: 1px solid #e8c9e9;
+  border-radius: 16px;
+  padding: 13px;
+  background: #fffaff;
+  color: #765a91;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s;
+  font-size: 13px;
+}
+
+.option:hover {
+  background: #ffeaf4;
+  transform: translateX(4px);
+}
+
+.option.selected {
+  background: #f5e5ff;
+  border: 2px solid #ba91dc;
+}
+
+.progress {
+  font-size: 12px;
+  color: #a47cb9;
+  margin-bottom: 12px;
+}
+
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.gift {
+  background: linear-gradient(145deg, #ffe1ef, #e8dcff);
+  border: 1px solid white;
+  border-radius: 20px;
+  min-height: 125px;
+  padding: 15px 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px #b99acb30;
+  transition: .3s;
+  color: #805b9e;
+}
+
+.gift:hover {
+  transform: translateY(-7px) rotate(2deg);
+}
+
+.gift span {
+  display: block;
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+
+.gift.revealed {
+  background: #fff;
+  cursor: default;
+  transform: none;
+}
+
+.gift-result {
+  font-size: 13px;
+  min-height: 45px;
+  color: #a16eaa;
+}
+
+.candle {
+  display: inline-block;
+  font-size: 90px;
+  cursor: pointer;
+  transition: .3s;
+  filter: drop-shadow(0 0 10px #ffc8a8);
+}
+
+.candle:hover {
+  transform: scale(1.1);
+}
+
+.chest {
+  font-size: 100px;
+  cursor: pointer;
+  display: inline-block;
+  animation: float 2.5s infinite;
+}
+
+.final-message {
+  display: none;
+  background: #fff8fc;
+  border: 1px dashed #e5b8d7;
+  padding: 22px;
+  border-radius: 20px;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.final-message.show {
+  display: block;
+  animation: appear .8s ease;
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  pointer-events: none;
+  z-index: 200;
+  animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(600deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  margin-top: 25px;
+  color: #b18dbb;
+  font-size: 11px;
+}
+
+@media(max-width: 500px) {
+  .card { padding: 30px 18px; }
+  .gift-grid { gap: 7px; }
+  .gift { min-height: 110px; font-size: 11px; }
+  .gift span { font-size: 32px; }
+  .page { padding-top: 75px; }
+}
+</style>
+</head>
+
+<body>
+
+<button class="music-btn" onclick="toggleMusic()" id="musicButton">
+  🎵 Music OFF
+</button>
+
+<!-- PAGE 1: PASSWORD -->
+<section class="page active" id="page1">
+  <div class="card">
+    <div class="big-icon">🔐</div>
+    <div class="eyebrow">A LITTLE WORLD MADE FOR YOU</div>
+    <h1>KOMAL'S SECRET WORLD</h1>
+    <div class="script">Welcome, WiFi! 🎀</div>
+    <div class="divider"></div>
+    <h2>Secret Birthday Access</h2>
+    <p>Welcome to a very special place. Only one birthday queen is allowed inside. 👑</p>
+    <p>Enter your secret password to unlock your little surprise. 💜</p>
+    <input id="password" type="password" placeholder="Enter your password">
+    <br>
+    <button class="main-btn" onclick="checkPassword()">Enter The Secret World ✨</button>
+    <p class="message" id="passwordMessage"></p>
+    <div class="footer">MADE WITH CARE • JUST FOR KOMAL 🌸</div>
+  </div>
+</section>
+
+<!-- PAGE 2: LETTER -->
+<section class="page" id="page2">
+  <div class="card">
+    <div class="eyebrow">SECRET WORLD • 01</div>
+    <div class="big-icon">💌</div>
+    <h1>A Special Letter</h1>
+    <p>Something special is waiting for you, Komal.</p>
+    <div class="script">For my favourite person...</div>
+    <div class="letter">
+      <p>Dear Komal, 💗</p>
+      <p>Happy Birthday to someone who makes ordinary moments feel a little more special!</p>
+      <p>I hope your day is filled with happiness, laughter, beautiful surprises and all the little things your heart wishes for.</p>
+      <p>You deserve kindness, peace, success and people who genuinely value you.</p>
+      <p>Keep smiling, keep shining and never stop being the wonderful person you are. 🌸</p>
+      <p>With lots of good wishes,</p>
+      <p><b>Your WiFi connection 😉</b></p>
+    </div>
+    <button class="main-btn" onclick="showPage(3)">Continue To A Little Surprise 💗</button>
+  </div>
+</section>
+
+<!-- PAGE 3: FOUR QUESTIONS -->
+<section class="page" id="page3">
+  <div class="card">
+    <div class="eyebrow">SECRET WORLD • 02</div>
+    <div class="big-icon">💗</div>
+    <h1>A Few Heart Questions</h1>
+    <p>No right or wrong answers. Just choose whatever feels true to you. 🌷</p>
+    <div class="progress" id="questionProgress">QUESTION 1 OF 4</div>
+    <h2 id="questionTitle">Question goes here</h2>
+    <div class="option-list" id="options"></div>
+    <p class="message" id="questionMessage"></p>
+    <button class="main-btn" id="nextQuestion" onclick="nextQuestion()" disabled>Next Question 💌</button>
+  </div>
+</section>
+
+<!-- PAGE 4: WISH -->
+<section class="page" id="page4">
+  <div class="card">
+    <div class="eyebrow">SECRET WORLD • 03</div>
+    <div class="script">A wish for you...</div>
+    <h1>Make A Wish ✨</h1>
+    <p>Close your eyes, think of something beautiful, make one special wish... and tap the candle. 🕯️</p>
+    <div class="candle" onclick="wishCandle()" id="candle">🕯️</div>
+    <p class="message" id="wishMessage">Your little wish deserves a little magic. 💜</p>
+    <button class="main-btn" onclick="showPage(5)" id="wishNext" disabled>Unlock Birthday Gifts 🎁</button>
+  </div>
+</section>
+
+<!-- PAGE 5: MYSTERY GIFTS -->
+<section class="page" id="page5">
+  <div class="card">
+    <div class="eyebrow">SECRET WORLD • 04</div>
+    <div class="big-icon">🎁</div>
+    <h1>Choose Your Mystery Gifts</h1>
+    <p>Three little surprises are waiting. Tap each gift to discover your birthday title! 💝</p>
+
+    <div class="gift-grid">
+      <button class="gift" onclick="openGift(0)" id="gift0">
+        <span>🎀</span>SECRET #01
+      </button>
+      <button class="gift" onclick="openGift(1)" id="gift1">
+        <span>🎁</span>SECRET #02
+      </button>
+      <button class="gift" onclick="openGift(2)" id="gift2">
+        <span>💝</span>SECRET #03
+      </button>
+    </div>
+
+    <p class="gift-result" id="giftResult">0 / 3 secrets discovered</p>
+    <button class="main-btn" id="giftNext" onclick="showPage(6)" disabled>Start The Celebration 🎆</button>
+  </div>
+</section>
+
+<!-- PAGE 6: CELEBRATION -->
+<section class="page" id="page6">
+  <div class="card">
+    <div class="eyebrow">SECRET WORLD • 05</div>
+    <div class="script">Today is all about you!</div>
+    <h1>HAPPY BIRTHDAY KOMAL! 🎂</h1>
+    <div class="big-icon">👑</div>
+    <p>Today, your special world is celebrating YOU!</p>
+    <p>May your smile stay bright, your dreams come true and your life be full of beautiful surprises. 💜</p>
+    <div class="script">You are special! 🌸</div>
+    <p>✨ 💗 🎂 🦋 🎀 🌷 ✨</p>
+    <button class="main-btn" onclick="showPage(7)">Find The Final Secret 🗝️</button>
+  </div>
+</section>
+
+<!-- PAGE 7: FINAL CHEST -->
+<section class="page" id="page7">
+  <div class="card">
+    <div class="eyebrow">SECRET WORLD • FINAL</div>
+    <h1>One Last Surprise...</h1>
+    <p>The final treasure is waiting inside this mysterious chest.</p>
+    <div class="chest" id="chest" onclick="openChest()">🔒</div>
+    <p class="message" id="chestHint">Tap the chest to unlock your final message ✨</p>
+
+    <div class="final-message" id="finalMessage">
+      <h2 style="text-align:center;">🥳 HAPPY BIRTHDAY KOMAL! 🥳</h2>
+      <div class="divider"></div>
+      <p>Dear Komal, 💗</p>
+      <p>I hope this new chapter of your life brings you endless happiness, peace, success, beautiful memories and reasons to smile every single day.</p>
+      <p>And there's one little thing I want you to know...</p>
+      <p>You have a special place in my thoughts. Sometimes I imagine a beautiful future with you, full of laughter, care, silly arguments and unforgettable memories.</p>
+      <p>I don't know what the future has planned, and I don't want you to feel any pressure. I just wanted to be honest about the warmth I feel for you.</p>
+      <p>Whatever your heart feels, your happiness and comfort will always matter. I hope life gives you everything beautiful that you deserve. 🌷</p>
+      <p>Keep smiling, birthday queen. And yes... your birthday treat is officially due! 😂🎂</p>
+      <p style="text-align:right;"><b>With a little extra affection,</b><br>Your WiFi 💜</p>
+    </div>
+
+    <button class="main-btn" onclick="replay()">Replay The Secret World ↻</button>
+    <div class="footer">A LITTLE BIRTHDAY WORLD • MADE FOR KOMAL 🎀</div>
+  </div>
+</section>
+
+<script>
+/* PAGE NAVIGATION */
+function showPage(number) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+  document.getElementById('page' + number).classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  if(number === 6) celebrate();
+}
+
+/* PASSWORD */
+function checkPassword() {
+  const password = document.getElementById('password').value;
+  const message = document.getElementById('passwordMessage');
+
+  if(password === '081205') {
+    message.textContent = 'Access granted! Welcome, birthday queen! 💗';
+    setTimeout(() => showPage(2), 800);
+    startMusic();
+  } else {
+    message.textContent = 'Oops! Wrong password. Try again, WiFi! 😜';
+  }
+}
+
+document.getElementById('password').addEventListener('keydown', function(e) {
+  if(e.key === 'Enter') checkPassword();
+});
+
+/* FOUR QUESTIONS */
+const questions = [
+  {
+    category: 'ROMANTIC QUESTION 1',
+    title: 'If someone secretly likes you, what would you want them to do?',
+    options: [
+      '💗 Tell me honestly and respectfully',
+      '🙈 Give me hints and let me guess',
+      '🌸 Become a good friend first',
+      '😂 I would probably get shy!'
+    ]
+  },
+  {
+    category: 'ROMANTIC QUESTION 2',
+    title: 'What would make a future relationship feel special to you?',
+    options: [
+      '💞 Trust, loyalty and understanding',
+      '🌷 Small efforts and thoughtful surprises',
+      '😂 Laughing together and being best friends',
+      '✨ I am still figuring out what I want'
+    ]
+  },
+  {
+    category: 'A LITTLE ABOUT YOUR HEART',
+    title: 'What do you wish people understood about you?',
+    options: [
+      '💜 Sometimes I need someone to listen',
+      '🌸 I care more than I show',
+      '🦋 I need time before I open up',
+      '✨ I want to be understood without explaining everything'
+    ]
+  },
+  {
+    category: 'A LITTLE ABOUT YOUR HEART',
+    title: 'What makes you feel genuinely happy?',
+    options: [
+      '🥰 Someone remembering little things about me',
+      '💗 Feeling valued and appreciated',
+      '🌷 Peace, care and meaningful conversations',
+      '🎀 Spending time with people I love'
+    ]
+  }
+];
+
+let questionIndex = 0;
+let selectedAnswers = [];
+
+function renderQuestion() {
+  const q = questions[questionIndex];
+  document.getElementById('questionProgress').textContent =
+    q.category + ' • ' + (questionIndex + 1) + ' OF 4';
+  document.getElementById('questionTitle').textContent = q.title;
+  document.getElementById('questionMessage').textContent = '';
+  document.getElementById('nextQuestion').disabled = true;
+  document.getElementById('nextQuestion').textContent =
+    questionIndex === 3 ? 'Finish My Answers 💌' : 'Next Question 💌';
+
+  const container = document.getElementById('options');
+  container.innerHTML = '';
+
+  q.options.forEach((option, index) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.textContent = option;
+    btn.onclick = () => {
+      container.querySelectorAll('.option').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedAnswers[questionIndex] = option;
+      document.getElementById('nextQuestion').disabled = false;
+    };
+    container.appendChild(btn);
+  });
+}
+
+function nextQuestion() {
+  if(!selectedAnswers[questionIndex]) return;
+
+  if(questionIndex < questions.length - 1) {
+    questionIndex++;
+    renderQuestion();
+  } else {
+    document.getElementById('questionMessage').textContent =
+      'Thank you for sharing a little piece of your heart. 💗';
+    setTimeout(() => showPage(4), 1200);
+  }
+}
+
+renderQuestion();
+
+/* WISH CANDLE */
+let candleClicked = false;
+
+function wishCandle() {
+  if(candleClicked) return;
+  candleClicked = true;
+  document.getElementById('candle').textContent = '✨🕯️✨';
+  document.getElementById('wishMessage').textContent =
+    'Your wish has been sent to the universe! May something beautiful happen. 💜';
+  document.getElementById('wishNext').disabled = false;
+  confetti();
+}
+
+/* MYSTERY GIFTS */
+const giftMessages = [
+  '👑 Your title: The Birthday Queen! Keep shining.',
+  '🦋 Your title: The Beautiful Soul! Never lose your kindness.',
+  '🌸 Your title: The Happiness Creator! Keep spreading smiles.'
+];
+
+let openedGifts = [];
+
+function openGift(index) {
+  if(openedGifts.includes(index)) return;
+
+  openedGifts.push(index);
+  const gift = document.getElementById('gift' + index);
+  gift.classList.add('revealed');
+  gift.innerHTML = '<span>💖</span>' + giftMessages[index];
+
+  document.getElementById('giftResult').textContent =
+    openedGifts.length + ' / 3 secrets discovered';
+
+  if(openedGifts.length === 3) {
+    document.getElementById('giftResult').textContent =
+      'All surprises discovered! You are officially our birthday queen! 👑';
+    document.getElementById('giftNext').disabled = false;
+    confetti();
+  }
+}
+
+/* FINAL CHEST */
+let chestOpened = false;
+
+function openChest() {
+  if(chestOpened) return;
+  chestOpened = true;
+
+  document.getElementById('chest').textContent = '💝';
+  document.getElementById('chestHint').textContent =
+    'Your final birthday surprise is here! 💗';
+  document.getElementById('finalMessage').classList.add('show');
+  confetti();
+}
+
+/* CELEBRATION */
+function celebrate() {
+  confetti();
+}
+
+function confetti() {
+  const symbols = ['💗', '✨', '🎀', '🌸', '💜', '🦋', '💕'];
+
+  for(let i = 0; i < 35; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti';
+    piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.animationDuration = (2 + Math.random() * 3) + 's';
+    piece.style.fontSize = (14 + Math.random() * 18) + 'px';
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 5000);
+  }
+}
+
+/* REPLAY */
+function replay() {
+  questionIndex = 0;
+  selectedAnswers = [];
+  openedGifts = [];
+  chestOpened = false;
+  candleClicked = false;
+
+  document.getElementById('password').value = '';
+  document.getElementById('passwordMessage').textContent = '';
+  document.getElementById('candle').textContent = '🕯️';
+  document.getElementById('wishMessage').textContent =
+    'Your little wish deserves a little magic. 💜';
+  document.getElementById('wishNext').disabled = true;
+
+  for(let i = 0; i < 3; i++) {
+    const gift = document.getElementById('gift' + i);
+    gift.classList.remove('revealed');
+    gift.innerHTML = ['<span>🎀</span>SECRET #01','<span>🎁</span>SECRET #02','<span>💝</span>SECRET #03'][i];
+  }
+
+  document.getElementById('giftResult').textContent = '0 / 3 secrets discovered';
+  document.getElementById('giftNext').disabled = true;
+  document.getElementById('chest').textContent = '🔒';
+  document.getElementById('chestHint').textContent = 'Tap the chest to unlock your final message ✨';
+  document.getElementById('finalMessage').classList.remove('show');
+
+  renderQuestion();
+  showPage(1);
+}
+
+/* SOFT DREAMY ORIGINAL BACKGROUND MUSIC */
+let audioContext;
+let musicTimer;
+let musicPlaying = false;
+let noteIndex = 0;
+
+const melody = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23];
+
+function playNote(frequency) {
+  if(!audioContext || !musicPlaying) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = 'sine';
+  oscillator.frequency.value = frequency;
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.045, audioContext.currentTime + 0.1);
+  gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 1.1);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 1.2);
+}
+
+function startMusic() {
+  if(musicPlaying) return;
+
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if(!AudioContextClass) return;
+
+  if(!audioContext) audioContext = new AudioContextClass();
+  audioContext.resume();
+
+  musicPlaying = true;
+  document.getElementById('musicButton').textContent = '🎵 Music ON';
+
+  playNote(melody[noteIndex % melody.length]);
+  noteIndex++;
+
+  musicTimer = setInterval(() => {
+    playNote(melody[noteIndex % melody.length]);
+    noteIndex++;
+  }, 850);
+}
+
+function stopMusic() {
+  musicPlaying = false;
+  clearInterval(musicTimer);
+  document.getElementById('musicButton').textContent = '🎵 Music OFF';
+}
+
+function toggleMusic() {
+  if(musicPlaying) {
+    stopMusic();
+  } else {
+    startMusic();
+  }
+}
+</script>
+
+</body>
+</html>
